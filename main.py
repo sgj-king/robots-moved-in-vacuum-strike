@@ -13,7 +13,7 @@ from pathlib import Path
 
 # The entry text. Kept whole here on purpose: the words are the
 # submission, so splitting them apart would only invite a typo.
-ENTRY = (
+ENTRY_TEXT = (
     "My robot vacuum unionised with the mop, so now they only clean "
     "the rooms they like and the hallway is officially on strike."
 )
@@ -28,7 +28,11 @@ def validate(sentence: str) -> None:
     if length < 1 or length > MAX_CHARS:
         raise ValueError(f"entry is {length} chars; must be 1-{MAX_CHARS}")
     if "\n" in sentence or "\r" in sentence:
-        raise ValueError("entry must be a single line, no line breaks")
+        # A line break would split the one-sentence entry across lines
+        # and fail the contest's single-line format check.
+        raise ValueError(
+            "entry must be exactly one line with no line breaks"
+        )
 
 
 def save(sentence: str, target: Path) -> None:
@@ -38,9 +42,9 @@ def save(sentence: str, target: Path) -> None:
 
 
 def run() -> None:
-    validate(ENTRY)
-    save(ENTRY, DESTINATION)
-    print(f"wrote {len(ENTRY)}-character entry to {DESTINATION}")
+    validate(ENTRY_TEXT)
+    save(ENTRY_TEXT, DESTINATION)
+    print(f"wrote {len(ENTRY_TEXT)}-character entry to {DESTINATION}")
 
 
 if __name__ == "__main__":
